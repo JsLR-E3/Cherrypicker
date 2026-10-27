@@ -801,6 +801,11 @@ valer un resultado.
 - **Resultado (usuario, 2026-10-24, DP 11.36 y LXP-15 con ROM del II, con los dos ficheros):** «todo funciona muy bien»
   (A): bancos con sub-bancos «- » y marcas [F]/[M]/[E] se ven bien. El usuario deja la organización así; no quiere
   los rangos en el nombre del banco ni quitar «Studio». La prueba de otros símbolos va en EXP-033.
+- **Consejo de uso (sin probar; manual del LXP-15 II, *Pgm Chg* en la página Global: Off, Pre, Reg o Map):** con las dos
+  unidades, dejar una fija en Pre (set II) y la otra en Reg (set I), cada una como dispositivo propio en Configuración de
+  Audio MIDI con su *Master Names* («LXP-15 II Presets» / «LXP-15 I Registers»), y así no hay que cambiar el ajuste a mano.
+  Alternativa con una sola unidad: *Pgm Chg* = Map (tabla de 128 entradas, cada PC a un preset o registro): 128 elegidos
+  de los dos sets. Sin Bank Select ni forma documentada sin SysEx de cambiar *Pgm Chg* por MIDI.
 - **Estado:** COMPLETADO. Instalación sin retirar (ver «Deshacer»).
 
 ## EXP-033 · 2026-10-24 · ¿Qué símbolos muestra DP 11.36 delante del nombre de un banco?
