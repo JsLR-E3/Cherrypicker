@@ -52,16 +52,25 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 | ID | Pri | Estado | Tarea (objetivo) | Depende de | Siguiente paso / criterio de aceptación |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| T-039 | A | PENDIENTE | Adoptar el primer paquete de la plantilla (`proyecto.conf`, `ver.sh`, scripts y reglas nuevas) | Repaso de la auditoría | Ver ficha; `comprobar.py` y `estado.sh` como antes, más los avisos nuevos |
 
 ## Fichas
 
-- —
+### T-039 Adoptar el primer paquete de la plantilla (T-038 queda para la tarea que propone la auditoría)
+- Aviso de `PLANTILLA Recuperacion` (2026-12-16, commits `bbbba24` y `8603e7f`; README de la plantilla, «Actualizar
+  un proyecto ya creado»): `.claude/proyecto.conf`, `ver.sh ID`, scripts, skills y agente genéricos, reglas nuevas.
+- 1. `"../PLANTILLA Recuperacion/actualizar_proyecto.sh" "$PWD" --aplicar` → solo crea `.claude/proyecto.conf`.
+  Ajustar: `TIPO=programa`, `ENTORNO_LOCAL=el Mac, Xcode, DP 11.36, un módulo o MIDI`, `COMMIT_CON_PERMISO=no`
+  (rutas: las de la plantilla). Commit.
+- 2. Informe (sin `--aplicar`). Antes de aplicar, comparar nuestros retoques de `.claude/scripts/`, skills y agente
+  («aparato» → DP y módulos) con la plantilla y decir al usuario si se pierde algo que no sea vocabulario.
+- 3. Con su visto bueno, `--aplicar`. 4. `CLAUDE.md`: proponer solo lo que falte (no sobrescribir un fichero entero,
+  instalar con DP cerrado); material privado y fuera de la carpeta ya están en las reglas 2 y 3.
 
 ## SIGUIENTE PASO EXACTO
 
 **Lo primero (antes de la lista):** repasar con el usuario `AUDITORIA_2026-12-16.md` (auditoría de solo lectura del
-2026-12-16) y decidir qué se aplica; altos: commit del AVISO de MIDI FX AU (hecho con este commit) y proponer una tarea nueva (la auditoría la llama T-038): traer los PCM-81/91 con las marcas nuevas a `reference/midnam_trabajo/` (los instalados en DP ya no coinciden; reinstalar desde la app las pisaría); medios: GPL y repo privado (D-014), `docs/16`, EXP-037 frente al historial, «Install in DP…» sin informe si falla a medias.
+2026-12-16) y decidir qué se aplica; altos: commit del AVISO de MIDI FX AU (hecho con este commit) y proponer una tarea nueva (la auditoría la llama T-038): traer los PCM-81/91 con las marcas nuevas a `reference/midnam_trabajo/` (los instalados en DP ya no coinciden; reinstalar desde la app las pisaría); medios: GPL y repo privado (D-014), `docs/16`, EXP-037 frente al historial, «Install in DP…» sin informe si falla a medias. Después, T-039 (aviso de la plantilla).
 
 0. Si llega otro `.midnam` del usuario: copiarlo a `reference/midnam_trabajo/`, leer el manual (`swift tools/pdf_a_texto.swift`;
    si es un escaneo, `swift tools/ocr_pdf.swift`; salida al scratchpad), comparar nombres y Bank Select, decidir con él y aplicar D-010, como en EXP-037/EXP-044; el árbol de D-010 ya se hace en la
