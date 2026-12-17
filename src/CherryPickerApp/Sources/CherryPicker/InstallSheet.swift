@@ -99,17 +99,32 @@ final class InstallSheet: SheetController {
 		try data.write(to: target, options: .atomic)
 		done.insert("Installed \(target.path)", at: 0)
 		if listed == nil, addMiddev.state == .on {
-			let middev = InstallInDP.middevURL(manufacturer: manufacturer, in: folder)
-			let old = fm.fileExists(atPath: middev.path) ? try String(contentsOf: middev, encoding: .utf8) : nil
-			if let backup = try backupIfExists(middev) {
-				undo.append("copy \(backup.path) back")
-			} else {
-				undo.append("delete \(middev.lastPathComponent)")
+			// El .midnam ya está instalado: si falla el .middev, el error dice lo hecho y cómo deshacerlo (auditoría
+			// 2026-12-16, M4).
+			do {
+				let middev = InstallInDP.middevURL(manufacturer: manufacturer, in: folder)
+				let old = fm.fileExists(atPath: middev.path) ? try String(contentsOf: middev, encoding: .utf8) : nil
+				let backup = try backupIfExists(middev)
+				try InstallInDP.middev(adding: manufacturer, model: model, to: old).write(to: middev, atomically: true, encoding: .utf8)
+				undo.append(backup.map { "copy \($0.path) back" } ?? "delete \(middev.lastPathComponent)")
+				done.append("Added “\(manufacturer) \(model)” to \(middev.path)")
+			} catch {
+				throw PartialInstallError(reason: error.localizedDescription,
+				                          report: InstallInDP.report(done: done, undo: undo))
 			}
-			try InstallInDP.middev(adding: manufacturer, model: model, to: old).write(to: middev, atomically: true, encoding: .utf8)
-			done.append("Added “\(manufacturer) \(model)” to \(middev.path)")
 		}
-		report = done.joined(separator: "\n") + "\n\nTo undo: " + undo.joined(separator: "; ") + "."
+		report = InstallInDP.report(done: done, undo: undo)
+	}
+
+	private struct PartialInstallError: LocalizedError {
+		let reason: String
+		let report: String
+		var errorDescription: String? {
+			"The file was installed, but the model could not be added to the device list (.middev): \(reason)"
+		}
+		var recoverySuggestion: String? {
+			report + "\n\nDP can still use the file if you type the manufacturer and model exactly. Press Cancel to close."
+		}
 	}
 
 	private struct CancelError: LocalizedError {

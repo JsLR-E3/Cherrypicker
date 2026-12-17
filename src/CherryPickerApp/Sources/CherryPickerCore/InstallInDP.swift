@@ -35,9 +35,17 @@ public enum InstallInDP {
 		return safeFileName(base.isEmpty ? "Untitled" : base) + ".midnam"
 	}
 
-	/// Sin «/» ni «:» (separadores de ruta) ni espacios al principio o al final.
+	/// Sin «/» ni «:» (separadores de ruta), ni espacios al principio o al final, ni puntos al principio («..» saldría
+	/// de la carpeta de DP y «.x» quedaría oculta; auditoría 2026-12-16, B3).
 	public static func safeFileName(_ s: String) -> String {
-		s.trimmingCharacters(in: .whitespaces).map { $0 == "/" || $0 == ":" ? "-" : String($0) }.joined()
+		let t = s.trimmingCharacters(in: .whitespaces).map { $0 == "/" || $0 == ":" ? "-" : String($0) }.joined()
+		let dots = t.prefix(while: { $0 == "." }).count
+		return String(repeating: "-", count: dots) + t.dropFirst(dots)
+	}
+
+	/// Informe de «Install in DP…»: lo hecho, una línea cada cosa, y cómo deshacerlo.
+	public static func report(done: [String], undo: [String]) -> String {
+		done.joined(separator: "\n") + "\n\nTo undo: " + undo.joined(separator: "; ") + "."
 	}
 
 	/// Texto del `.middev` con el modelo añadido (o nuevo si `existing` es nil). Si ya lo declara, se devuelve igual.

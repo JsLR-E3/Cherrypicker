@@ -136,6 +136,25 @@ final class SyntheticTests: XCTestCase {
 		XCTAssertEqual(f.text(), text)
 	}
 
+	/// Auditoría 2026-12-16, B1: un nombre con caracteres de control (pegado de un PDF) da un fichero que se puede
+	/// releer; los no admitidos por XML se quitan y tab/LF/CR de los atributos sobreviven a la relectura.
+	func testCaracteresDeControlEnNombres() throws {
+		let patch = Patch(number: "1", name: "A\u{01}B\u{1F}C\u{FFFF}", programChange: "0")
+		let tab = Patch(number: "2", name: "D\tE\nF", programChange: "1")
+		let list = PatchNameList(name: "L\u{0B}", items: [.patch(patch), .patch(tab)])
+		let m = MasterDeviceNames(items: [.manufacturer("F\u{07}"), .model("M"), .patchNameList(list)])
+		let doc = MIDINameDocument(items: [.author("CherryPicker"), .masterDeviceNames(m)])
+		let text = MidnamFile(document: doc).text()
+		XCTAssertFalse(text.unicodeScalars.contains { $0.value < 0x20 && !["\t", "\n", "\r"].contains($0) })
+		XCTAssertTrue(text.contains("Name=\"ABC\""))
+		XCTAssertTrue(text.contains("Name=\"D&#9;E&#10;F\""))
+		XCTAssertTrue(text.contains("Name=\"L\""))
+		XCTAssertTrue(text.contains("<Manufacturer>F</Manufacturer>"))
+		let reread = try MidnamFile(text: text)
+		XCTAssertEqual(reread.text(), text)
+		XCTAssertTrue(reread.text().contains("D&#9;E&#10;F"))
+	}
+
 	func testNuevoDocumentoConEstiloCherryPicker() throws {
 		let patch = Patch(number: "1", name: "A'B", programChange: "0")
 		let list = PatchNameList(name: "L", items: [.patch(patch)])

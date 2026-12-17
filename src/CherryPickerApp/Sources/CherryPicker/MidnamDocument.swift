@@ -18,8 +18,13 @@ final class MidnamDocument: NSDocument {
 	}
 
 	override func read(from data: Data, ofType typeName: String) throws {
+		// Solo UTF-8 (README, «Limitations»): el escritor siempre escribe UTF-8 y conserva el prólogo tal cual, así que
+		// leer otra codificación daría un fichero que dice una y es otra (auditoría 2026-12-16, B2).
 		guard let text = String(data: data, encoding: .utf8) else {
-			throw NSError(domain: NSCocoaErrorDomain, code: NSFileReadInapplicableStringEncodingError)
+			throw NSError(domain: NSCocoaErrorDomain, code: NSFileReadInapplicableStringEncodingError, userInfo: [
+				NSLocalizedDescriptionKey: "Midnamer can only open .midnam files saved as UTF-8.",
+				NSLocalizedRecoverySuggestionErrorKey: "Open the file in a text editor, save it as UTF-8 (and change encoding=\"…\" in its first line to \"UTF-8\"), then open it again.",
+			])
 		}
 		let f = try XMLReader.parse(text)
 		model = try MIDINameDocument(element: f.root)

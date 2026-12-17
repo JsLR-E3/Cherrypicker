@@ -1116,3 +1116,21 @@ valer un resultado.
 - **Resultado en DP:** no se prueba desde aquí: por D-014 (2026-12-17) estos dos ficheros son de MIDI FX AU, que los
   instaló y los prueba en DP. Lo comprobado aquí es solo que la copia es idéntica a lo instalado y válida.
 - **Estado:** COMPLETADO (copia y comprobaciones de arriba; la prueba en DP queda en MIDI FX AU).
+
+## EXP-046 · 2026-12-17 · Robustez de la auditoría del 2026-12-16 (M4, B1, B2, B3) (T-041)
+
+- **Entorno:** macOS 15.7.9, Mac del proyecto, Swift del sistema; árbol de trabajo sobre `eb3a395`.
+- **Cambios:** (B1) `XMLWriter.escape` quita los caracteres que XML 1.0 no admite (controles salvo tab/LF/CR,
+  U+FFFE/U+FFFF) y en atributos escribe tab/LF/CR como `&#9;`/`&#10;`/`&#13;`. (B3) `InstallInDP.safeFileName` cambia
+  los puntos iniciales por «-» («..» ya no sale de `MOTU/`). (M4) si falla el `.middev` tras instalar el `.midnam`, el
+  error de «Install in DP…» dice lo hecho y cómo deshacerlo (`InstallInDP.report`). (B2) abrir un `.midnam` que no es
+  UTF-8 da un mensaje claro con cómo arreglarlo (la limitación ya estaba en el README).
+- **Comprobado (comandos reales):** `cd src/MidnamKit && swift test`: 13/13, 0 fallos (con `reference/`: incluye la ida y
+  vuelta byte a byte de los ejemplos del usuario y la validación DTD); test nuevo `testCaracteresDeControlEnNombres`.
+  `cd src/CherryPickerApp && swift test`: 112/112, 0 fallos (nuevo `testReport` y casos «..», «../x», «.Oculto» en
+  `testNames`). `grep -l '&#'` en `reference/midnam_usuario/` y `midnam_trabajo/`: ninguno (el cambio de atributos no
+  afecta a esos ficheros). `tools/empaquetar_app.sh`: exit 0, `build/Midnamer.app`. CPU: nada nuevo en segundo plano.
+- **Falta (usuario, con la app):** abrir `Prueba latin1.midnam` (sintético, ISO-8859-1; Claude lo dejó en su scratchpad)
+  y ver el mensaje nuevo. El camino de error de M4 no se fuerza a propósito (haría falta una carpeta de DP sin permiso
+  de escritura): queda probado solo por compilación y por el test de `report`.
+- **Estado:** EN CURSO (falta ver el mensaje de B2 en la app).

@@ -19,6 +19,17 @@ final class InstallInDPTests: XCTestCase {
 		XCTAssertEqual(InstallInDP.midnamName("Mi módulo.midnam"), "Mi módulo.midnam")
 		XCTAssertEqual(InstallInDP.midnamName(" Banco/1 "), "Banco-1.midnam")
 		XCTAssertEqual(InstallInDP.midnamName(""), "Untitled.midnam")
+		// B3 (auditoría 2026-12-16): sin puntos al principio, que saldrían de MOTU/ u ocultarían la carpeta.
+		XCTAssertEqual(InstallInDP.folder(manufacturer: "..").lastPathComponent, "--")
+		XCTAssertEqual(InstallInDP.folder(manufacturer: "../x").path, "/Library/Audio/MIDI Devices/MOTU/---x")
+		XCTAssertEqual(InstallInDP.folder(manufacturer: ".Oculto").lastPathComponent, "-Oculto")
+		XCTAssertEqual(InstallInDP.midnamName("A.B. v2"), "A.B. v2.midnam")
+	}
+
+	func testReport() {
+		XCTAssertEqual(InstallInDP.report(done: ["Installed /a/x.midnam", "Previous file saved to /b/x.midnam"],
+		                                  undo: ["copy it back to /a"]),
+		               "Installed /a/x.midnam\nPrevious file saved to /b/x.midnam\n\nTo undo: copy it back to /a.")
 	}
 
 	func testNewMiddev() {

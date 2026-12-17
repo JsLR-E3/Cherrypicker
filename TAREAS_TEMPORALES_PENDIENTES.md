@@ -11,7 +11,7 @@
 
 ## ESTADO ACTUAL
 
-- **App Midnamer** (antes CherryPicker; D-006, D-011): fases 1–6 completadas (`docs/14`), `swift test` 111/111,
+- **App Midnamer** (antes CherryPicker; D-006, D-011): fases 1–6 completadas (`docs/14`), `swift test` 112/112 (MidnamKit 13/13),
   `tools/empaquetar_app.sh` → `build/Midnamer.app`, 0.9.0 en `.zip` (D-013). Árbol de D-010 en Patch Banks (P22, EXP-039).
   Guía en `README.md` y Help (D-012); detalle en `docs/30`. Claude ve la app con `tools/capturar_app.sh`.
 - **`.midnam` del usuario optimizados y probados en DP:** M3000, DSP-128 Plus, LXP-15 I/II, SPX2000, PCM-81, PCM-91 y
@@ -36,13 +36,13 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 | Tarea | Qué probar y cómo | Necesita | Rama/commit |
 |---|---|---|---|
-| — | — | — | — |
+| T-041 | Abrir en Midnamer un `.midnam` en ISO-8859-1 y ver el mensaje «Midnamer can only open .midnam files saved as UTF-8» (EXP-046) | La app | este commit |
 
 ## TAREAS
 
 | ID | Pri | Estado | Tarea (objetivo) | Depende de | Siguiente paso / criterio de aceptación |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| T-041 | B | PENDIENTE-LOCAL | Robustez de la auditoría: M4, B1, B2, B3 (EXP-046) | — | Hecho y con tests; falta ver en la app el mensaje de B2 |
 
 ## Fichas
 
@@ -58,9 +58,9 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 ## SIGUIENTE PASO EXACTO
 
-**Lo primero:** lo que queda de `AUDITORIA_2026-12-16.md` (A1 resuelto con T-040 y D-014): medios: GPL y repo
-privado (la auditoría la llama D-014; será D-015, decide el usuario), `docs/16`, «Install in DP…» sin informe si
-falla a medias; bajos: `CLAUDE.md:46`, índice y roadmap hacia la 1.0. El informe de la plantilla
+**Lo primero:** de `AUDITORIA_2026-12-16.md` solo queda M1: cómo cumplir la GPL con el repo privado (la auditoría la
+llama D-014; será D-015, decide el usuario) antes de repartir el `.zip`. El resto está hecho (T-039, T-040, T-041,
+`eb3a395`). El informe de la plantilla
 (`actualizar_proyecto.sh`) seguirá dando 6 reglas de `CLAUDE.md` como «falta»: están con otras palabras (T-039).
 
 0. Si llega otro `.midnam` del usuario: copiarlo a `reference/midnam_trabajo/`, leer el manual (`swift tools/pdf_a_texto.swift`;
