@@ -2,11 +2,13 @@
 # Monta Midnamer.app universal y la comprime para repartirla: build/Midnamer-<VERSION>.zip (T-037).
 # Firma ad hoc (sin cuenta de Apple Developer): quien la reciba la abre la primera vez con «Open Anyway» (README).
 # El .zip lleva también el código fuente (D-015, GPL-3.0): carpeta «Source code» con lo necesario para compilar la app,
-# sacado del commit actual con git archive (solo ficheros versionados: nada de reference/, captures/ ni docs/).
+# sacado del commit actual con git archive (solo ficheros versionados: nada de reference/ ni docs/; de captures/, solo
+# los ficheros sintéticos que usan los tests de la app, EXP-009/010/011/014, sin capturas de pantalla).
 set -eu
 cd "$(dirname "$0")/.."
 ver="$(cat VERSION)"
-fuentes="LICENSE README.md VERSION src tools/empaquetar_app.sh tools/distribuir.sh tools/icono"
+fuentes="LICENSE README.md VERSION src tools/empaquetar_app.sh tools/distribuir.sh tools/icono
+	captures/exp009 captures/exp010 captures/exp011 captures/exp014 :(exclude)*.png"
 # El fuente sale del commit: si hay cambios sin commit, la app no sería la del fuente que se reparte.
 # shellcheck disable=SC2086
 [ -z "$(git status --porcelain -- $fuentes)" ] || {
