@@ -43,6 +43,7 @@ a CherryPicker** (misma organización y nombres; las mejoras se proponen antes).
 | 4 | Audición por CoreMIDI (Bank Select + Program Change al destino elegido) | Alta | Enviar a un aparato real: solo con permiso; solo mensajes de selección, nunca SysEx | COMPLETADA (T-021, EXP-017/018) |
 | 5 | Listas de controles con nombre (`ControlNameList`) | Alta | Cómo las muestra DP | COMPLETADA (DP no las muestra, EXP-027; pestaña sencilla, T-028, D-009) |
 | 6 | Exportar/instalar en la carpeta que lee DP y validar en DP 11.36 | Alta | — | COMPLETADA («Install in DP…», T-024, EXP-022) |
+| 7 | Hacia la 1.0: 0.9.0 repartida (D-013) tras decidir cómo cumplir la GPL; comentarios de uso real convertidos en tareas; robustez de la auditoría del 2026-12-16 (escritura parcial al instalar, caracteres de control, codificación) | Alta | Que el uso real pida funciones fuera de alcance (Note Lists, aplazado) | EN CURSO (0.9.0 lista, `build/Midnamer-0.9.0.zip`; falta repartirla) |
 
 Restricciones globales: Mac de destino Apple Silicon (arm64) con macOS 15.7.9; la app original no puede ejecutarse aquí,
 así que su comportamiento se toma del manual, las notas de versión, los recursos y los ficheros que generó.

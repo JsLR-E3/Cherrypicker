@@ -66,12 +66,12 @@ máquina y no viaja entre el Mac y la nube).
 - **App** (AppKit, D-006): `cd src/CherryPickerApp && swift test`; `tools/empaquetar_app.sh` monta
   `build/Midnamer.app` (no versionado; nombre e icono propios, D-011);
   `tools/distribuir.sh` monta la universal y `build/Midnamer-<VERSION>.zip` para repartir (firma ad hoc, D-013).
-- **MidnamKit** (lectura/escritura de `.midnam`): `cd src/MidnamKit && swift test` (12 tests: ida y vuelta byte a byte
-  de los ejemplos y validación contra la DTD de lo que escribe).
+- **MidnamKit** (lectura/escritura de `.midnam`): `cd src/MidnamKit && swift test` (12 tests; sin `reference/`, en la nube,
+  se omiten la ida y vuelta de los ejemplos reales y la validación DTD: no cuentan como prueba).
 - **Validar un `.midnam` contra la DTD 1.0:** `tools/validar_midnam.sh fichero.midnam…` (sin red; necesita
   `reference/dtd/MIDINameDocument10.dtd` y `MIDIEvents10.dtd`).
 - **Ver la app sin pedir capturas al usuario:** `tools/capturar_app.sh [carpeta]` guarda en PNG solo las ventanas de
-  CherryPicker (nunca el resto de la pantalla; permiso del usuario, 2026-10-23). Claude no puede hacer clic: el usuario
+  Midnamer (nunca el resto de la pantalla; permiso del usuario, 2026-10-23). Claude no puede hacer clic: el usuario
   maneja la app y Claude mira.
 - Comprobación de la documentación y del repositorio: `.claude/scripts/comprobar.py`.
 
