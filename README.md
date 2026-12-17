@@ -19,7 +19,8 @@ It is inspired by CherryPicker, a discontinued editor that no longer runs on cur
 
 ## Installing
 
-1. Unzip **Midnamer-<version>.zip** and move **Midnamer.app** to your Applications folder.
+1. Unzip **Midnamer-<version>.zip** and move **Midnamer.app** to your Applications folder. (The **Source code**
+   folder next to it is only needed to build Midnamer yourself.)
 2. The first time, macOS refuses to open it because it does not come from the App Store or an identified developer.
    Try to open it once, then go to **System Settings ▸ Privacy & Security** and click **Open Anyway**. You only
    need to do this once.
@@ -128,8 +129,8 @@ each name, to fill by dragging patches into it.
 
 ## License
 
-Midnamer is free software under the GNU General Public License v3.0 (see `LICENSE`). Source code:
-<https://github.com/JsLR-E3/Cherrypicker>. It is an independent project,
+Midnamer is free software under the GNU General Public License v3.0 (see `LICENSE`). Its complete source code
+comes with it: the **Source code** folder in the same `.zip` (how to build it: `SOURCE.txt`). It is an independent project,
 not affiliated with Alterspective (CherryPicker) or MOTU (Digital Performer); their names are used only to say what it
 works with.
 
