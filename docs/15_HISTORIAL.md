@@ -5,6 +5,7 @@ copia. Se consulta por `grep` (p. ej. `grep T-012 docs/15_HISTORIAL.md`), no se 
 
 | ID | Cerrada | Resultado (y cómo se verificó) | Commit · EXP · D |
 |---|---|---|---|
+| T-039 | 2026-12-17 | Plantilla `f476473` adoptada: `proyecto.conf` (programa), genéricos aplicados enteros (ver.sh, /auditoria, revisor-componente), `settings.json` igual; `CLAUDE.md` con «no cerrar programas», reglas 14 (aplazado) y 15 (pruebas antes de instalar); TAREAS con «Aplazado». `comprobar.py`, `estado.sh`, `ver.sh` y `medir.py` probados | 0227675, a4e348f y este commit |
 | T-040 | 2026-12-17 | PCM-81/91 con las marcas recalculadas copiados a `midnam_trabajo/`: sha256 igual a lo instalado, VÁLIDO, solo cambian nombres; desde ahora son de MIDI FX AU (sin prueba en DP desde aquí) | ce964ad y este commit · EXP-045, D-014 |
 | EXP-044 | 2026-10-25 | Viscount EFX 100 optimizado: • Presets, familias en árbol con nombres cortos, 12 nombres arreglados, [F]; probado en DP | 1c3818e · EXP-044 |
 | T-037 | 2026-10-24 | Versión 0.9.0 universal (arm64 + x86_64) y `tools/distribuir.sh` → `build/Midnamer-0.9.0.zip`, firma ad hoc; guía con instalación y requisitos al día | (este commit) · D-013, EXP-043 |

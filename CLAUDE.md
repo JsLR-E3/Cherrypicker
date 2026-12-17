@@ -16,7 +16,8 @@ máquina y no viaja entre el Mac y la nube).
 - **Qué leer para cada tarea:** tabla de `docs/00_MASTER_INDEX.md`. No explorar todo el proyecto ni releer conversaciones.
 - **Si el contexto se acaba:** parar, anotar en TAREAS `EN PROGRESO` con lo hecho y el siguiente paso exacto, commit, y
   no empezar nada nuevo.
-- No sobrescribir un fichero entero sin comprobar antes su versión actual en el repositorio.
+- No sobrescribir un fichero entero sin comprobar antes su versión actual en el repositorio. **No cerrar los programas
+  que tenga abiertos el usuario** (DP incluido): si hace falta, se le pide.
 
 ## Reglas que no se negocian
 
@@ -55,6 +56,10 @@ máquina y no viaja entre el Mac y la nube).
     original (ppc/i386) no arranca en este Mac (EXP-001); no se instalan Rosetta, emuladores ni VMs sin permiso.
 13. **DOCTYPE** de los ficheros nuevos: el de la 1.0 con la URL de midi.org; los ficheros abiertos conservan el suyo
     (D-003).
+14. **Lo aplazado no se retoma** sin que lo pida el usuario: queda en «Aplazado y para más adelante» de TAREAS, con su
+    D-NNN si se decidió aplazarlo.
+15. **Pruebas automáticas antes de instalar** en DP o de pedir una prueba al usuario: `swift test` sin fallos en los
+    dos paquetes y `tools/validar_midnam.sh` en cada `.midnam` que se instale.
 
 ## Compilar y probar
 
@@ -72,14 +77,11 @@ máquina y no viaja entre el Mac y la nube).
 
 ## Economía de contexto
 
-- **Antes de investigar, buscar si ya está hecho:** `grep` del tema en `docs/13`, `protocol/` y `docs/12_DECISIONES.md`.
-  Un resultado registrado vale mientras su entorno (macOS, versión de DP, commit) no cambie; si cambió, se repite la
-  prueba.
-- Búsquedas concretas (Grep/Glob) y lectura de fragmentos. No releer lo que ya se leyó en la sesión y no ha cambiado.
+- **Antes de investigar:** `grep` del tema en `docs/13`, `protocol/` y `docs/12` (y `.claude/scripts/ver.sh ID`); vale
+  mientras su entorno (macOS, DP, commit) no cambie. Búsquedas y lecturas concretas; no releer lo ya leído.
 - **Capturas, volcados, binarios, nibs y `reference/` nunca enteros:** `head`, `grep`, `strings | grep`,
   `plutil -p … | head`, `wc`. Un análisis largo de material de referencia se delega en el agente `analista-referencia`.
-- Salidas largas filtradas sin ocultar errores ni el código de salida (`… 2>&1 | tail -40; echo "exit=${PIPESTATUS[0]}"`).
-  Primero la prueba concreta, después la batería completa.
+- Salidas largas filtradas sin ocultar errores ni el código de salida. Primero la prueba concreta, después la batería.
 - Lo determinista (estado de git, IDs libres, enlaces) lo resuelven los scripts de `.claude/scripts/`, no el razonamiento.
 
 Documentación y commits en español.
