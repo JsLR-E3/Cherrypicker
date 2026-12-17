@@ -1113,6 +1113,6 @@ valer un resultado.
 - **Instalación:** ninguna nueva (los de DP ya eran estos desde el 2026-11-23). Reinstalar desde la app ya no pisa nada
   distinto. **Deshacer** (volver a las marcas anteriores): copiar los `.antes-marcas-2026-11-23.midnam` sobre los
   instalados con el nombre `PCM-8x/9x optimizado.midnam`.
-- **Resultado en DP:** pendiente: el usuario abre DP 11.36 con el PCM-81 y el PCM-91 y comprueba que los bancos cargan y
-  que los nombres con marcas nuevas se ven.
-- **Estado:** EN CURSO (falta la prueba en DP).
+- **Resultado en DP:** no se prueba desde aquí: por D-014 (2026-12-17) estos dos ficheros son de MIDI FX AU, que los
+  instaló y los prueba en DP. Lo comprobado aquí es solo que la copia es idéntica a lo instalado y válida.
+- **Estado:** COMPLETADO (copia y comprobaciones de arriba; la prueba en DP queda en MIDI FX AU).

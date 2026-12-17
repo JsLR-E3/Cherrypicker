@@ -13,6 +13,20 @@ Lo que es solo una propuesta va en la tarea o en `docs/remoto/`, no aquí.
 - **Estado:** vigente · sustituida por D-…
 -->
 
+## D-014 · 2026-12-17 · Los `.midnam` del PCM-81 y del PCM-91 son de MIDI FX AU
+
+- **Decisión:** la versión buena de `PCM-81 optimizado.midnam` y `PCM-91 optimizado.midnam` es la del proyecto
+  **MIDI FX AU** (`../MIDI FX AU/reference/PCM81/` y `…/PCM91/MIDNAM/`), que calcula sus marcas [F]/[M]/[E]/[T] con su
+  herramienta (`tools/pcm_marcas.py`, su D-058), los instala en DP y los prueba allí. Aquí no se editan ni se instalan:
+  las copias de `reference/midnam_trabajo/` son solo de consulta y para probar la app (abrir, no «Install in DP…»).
+- **Motivo:** el 2026-11-23 MIDI FX AU instaló versiones nuevas y la copia de aquí se quedó atrás; reinstalar desde
+  Midnamer habría pisado las marcas buenas (auditoría del 2026-12-16, A1). Dos fuentes de la verdad para el mismo
+  fichero vuelven a desfasarse (EXP-045).
+- **Alternativas descartadas:** mantener aquí una copia sincronizada y probarla en DP (T-040 tal como se planteó):
+  repite trabajo y deja el riesgo cada vez que MIDI FX AU cambie las marcas.
+- **Quién:** propuesta de Claude aceptada por el usuario.
+- **Estado:** vigente. Los demás `.midnam` optimizados (M3000, DSP-128 Plus, LXP-15, SPX2000, EFX 100) siguen aquí (D-010).
+
 ## D-013 · 2026-10-24 · Primera versión para compartir: 0.9.0, universal, .zip con firma ad hoc
 
 - **Decisión:** `VERSION` 0.9.0 (beta, a la espera de comentarios antes de la 1.0). Para repartir,
