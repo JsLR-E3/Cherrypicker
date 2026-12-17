@@ -1134,3 +1134,18 @@ valer un resultado.
   y ver el mensaje nuevo. El camino de error de M4 no se fuerza a propósito (haría falta una carpeta de DP sin permiso
   de escritura): queda probado solo por compilación y por el test de `report`.
 - **Estado:** EN CURSO (falta ver el mensaje de B2 en la app).
+
+## EXP-047 · 2026-12-17 · .zip de la 0.9.0 con el código fuente (D-015)
+
+- **Entorno:** macOS 15.7.9, Mac del proyecto, Swift del sistema; commit `ed61253`.
+- **Hecho:** `tools/distribuir.sh` monta `build/dist/Midnamer-0.9.0/` con `Midnamer.app` (universal, firma ad hoc) y
+  «Source code» (`git archive` de las rutas del fuente) más `SOURCE.txt`, y lo comprime con `ditto`. README: la licencia
+  remite a la carpeta y la instalación dice que solo hace falta para compilar.
+- **Comprobado (comandos reales):** `tools/distribuir.sh`: exit 0, `build/Midnamer-0.9.0.zip` (unos 2 MB). Extraído con
+  `ditto -x -k` en el scratchpad: `codesign --verify --strict Midnamer.app` correcto; «Source code» con `src/` (61
+  ficheros), `tools/` y los 12 ficheros sintéticos de `captures/exp009/010/011/014` (fabricantes «360 Systems» de prueba
+  y «Cherrypicker»; sin PNG). Ninguna mención al repositorio de GitHub. Dentro de esa copia, fuera del repositorio:
+  `tools/empaquetar_app.sh release` exit 0; `swift test` en la app 112 tests, 0 fallos, 9 omitidos, y en MidnamKit 13,
+  0 fallos, 4 omitidos (los omitidos leen `reference/`, privado, D-004). La primera prueba, sin `captures/`, falló en
+  `ImportTests` por faltar `captures/exp011/Prueba canales.midnam`: por eso se añadieron.
+- **Estado:** COMPLETADO.

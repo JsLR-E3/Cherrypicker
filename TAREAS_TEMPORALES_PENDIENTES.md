@@ -3,7 +3,7 @@
 > Continuidad: **solo el estado vivo.** Reglas en `CLAUDE.md`; procedimientos en `/inicio` y `/cierre`.
 > Al cerrar, lo COMPLETADO sale de aquí a `docs/15_HISTORIAL.md` (una línea por tarea) y ESTADO ACTUAL se reescribe,
 > no se amplía. Objetivo: que este fichero quepa en una lectura (< 150 líneas).
-> Actualizado: 2026-12-17 · local (`main`) · T-040 (D-014) y T-039 (plantilla `f476473`, reglas 14 y 15) cerradas.
+> Actualizado: 2026-12-17 · local (`main`) · auditoría del 2026-12-16 resuelta; `.zip` 0.9.0 con el código fuente (D-015).
 
 <!-- Estados: PENDIENTE · EN PROGRESO · BLOQUEADA (por qué) · IMPLEMENTADA (sin verificar) ·
      PENDIENTE-LOCAL (hecha; falta probarla en el Mac/aparato) · COMPLETADA (verificada: qué se ejecutó y resultado).
@@ -58,14 +58,13 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 ## SIGUIENTE PASO EXACTO
 
-**Lo primero:** de `AUDITORIA_2026-12-16.md` solo queda M1: cómo cumplir la GPL con el repo privado (la auditoría la
-llama D-014; será D-015, decide el usuario) antes de repartir el `.zip`. El resto está hecho (T-039, T-040, T-041,
-`eb3a395`). El informe de la plantilla
+**Lo primero:** la auditoría del 2026-12-16 está resuelta (T-039, T-040, T-041, D-014, D-015). Queda T-041 (ver el
+mensaje de B2 en la app) y decidir con el usuario dónde reparte la 0.9.0. El informe de la plantilla
 (`actualizar_proyecto.sh`) seguirá dando 6 reglas de `CLAUDE.md` como «falta»: están con otras palabras (T-039).
 
 0. Si llega otro `.midnam` del usuario: copiarlo a `reference/midnam_trabajo/`, leer el manual (`swift tools/pdf_a_texto.swift`;
    si es un escaneo, `swift tools/ocr_pdf.swift`; salida al scratchpad), comparar nombres y Bank Select, decidir con él y aplicar D-010, como en EXP-037/EXP-044; el árbol de D-010 ya se hace en la
    app (Patch Banks: Convert, ⌘→/⌘←, Mark as All Patches; EXP-039). Manuales en `incoming/` → `reference/manuales/<modelo>/`.
-1. **Con el usuario, decidir el siguiente bloque:** repartir `build/Midnamer-0.9.0.zip` (`tools/distribuir.sh`; dónde
-   publicarlo y el código fuente que pide la GPL los decide el usuario) y recoger comentarios para la 1.0 o Note Lists (fuera por ahora,
+1. **Con el usuario, decidir el siguiente bloque:** repartir `build/Midnamer-0.9.0.zip` (`tools/distribuir.sh`, con el código fuente
+   dentro, D-015; dónde publicarlo lo decide el usuario) y recoger comentarios para la 1.0 o Note Lists (fuera por ahora,
    docs/20 §7.1; ver «Aplazado»). Lo que salga del uso real de la app, como tarea nueva.

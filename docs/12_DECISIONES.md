@@ -13,6 +13,20 @@ Lo que es solo una propuesta va en la tarea o en `docs/remoto/`, no aquí.
 - **Estado:** vigente · sustituida por D-…
 -->
 
+## D-015 · 2026-12-17 · El código fuente va dentro del .zip (GPL-3.0)
+
+- **Decisión:** `build/Midnamer-<VERSION>.zip` lleva, junto a `Midnamer.app`, la carpeta **Source code** con el código
+  completo para compilarla (`src/`, `tools/empaquetar_app.sh`, `tools/distribuir.sh`, `tools/icono/`, `LICENSE`,
+  `README.md`, `VERSION` y los ficheros sintéticos de `captures/` que usan los tests) y `SOURCE.txt` con el commit y cómo
+  compilar. `tools/distribuir.sh` lo saca del commit con `git archive` y se niega a montar el `.zip` si esas rutas tienen
+  cambios sin commit. El README ya no enlaza al repositorio, que sigue **privado**.
+- **Motivo:** la GPL-3.0 (D-011) pide dar el código fuente con el binario; el enlace a un repositorio privado no lo
+  cumplía (auditoría del 2026-12-16, M1). Así no se publica el historial del repositorio (nombres y estructura de los
+  `.midnam` del usuario, sus aparatos y rutas) ni nada de `docs/`, `reference/` o capturas de pantalla (EXP-047).
+- **Alternativas descartadas:** hacer público el repositorio (expone el historial); quitar el enlace y aplazar el reparto.
+- **Quién:** usuario (2026-12-17).
+- **Estado:** vigente.
+
 ## D-014 · 2026-12-17 · Los `.midnam` del PCM-81 y del PCM-91 son de MIDI FX AU
 
 - **Decisión:** la versión buena de `PCM-81 optimizado.midnam` y `PCM-91 optimizado.midnam` es la del proyecto

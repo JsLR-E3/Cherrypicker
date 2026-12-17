@@ -13,7 +13,8 @@ envía MIDI solo para la audición (D-002, D-008) y copia ficheros a la carpeta 
 ## Empaquetado y herramientas
 
 - `tools/empaquetar_app.sh` → `build/Midnamer.app` (no versionado; copia el `README.md` como ayuda).
-  `tools/distribuir.sh` → universal (arm64 + x86_64) y `build/Midnamer-<VERSION>.zip`, firma ad hoc (D-013).
+  `tools/distribuir.sh` → universal (arm64 + x86_64) y `build/Midnamer-<VERSION>.zip` con el código fuente
+  dentro (carpeta «Source code», D-015), firma ad hoc (D-013).
 - `tools/validar_midnam.sh` valida contra la DTD 1.0 sin red (`reference/dtd/`); `tools/capturar_app.sh` y
   `ventanas_app.swift` capturan solo las ventanas de Midnamer; `tools/pdf_a_texto.swift` y `ocr_pdf.swift` leen manuales.
 
