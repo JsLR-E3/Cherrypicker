@@ -3,7 +3,7 @@
 > Continuidad: **solo el estado vivo.** Reglas en `CLAUDE.md`; procedimientos en `/inicio` y `/cierre`.
 > Al cerrar, lo COMPLETADO sale de aquí a `docs/15_HISTORIAL.md` (una línea por tarea) y ESTADO ACTUAL se reescribe,
 > no se amplía. Objetivo: que este fichero quepa en una lectura (< 150 líneas).
-> Actualizado: 2026-12-17 · local (`main`) · T-040 cerrada: los PCM-81/91 optimizados pasan a MIDI FX AU (D-014, EXP-045).
+> Actualizado: 2026-12-17 · local (`main`) · T-040 cerrada (D-014); T-039: plantilla aplicada, falta revisar `CLAUDE.md`.
 
 <!-- Estados: PENDIENTE · EN PROGRESO · BLOQUEADA (por qué) · IMPLEMENTADA (sin verificar) ·
      PENDIENTE-LOCAL (hecha; falta probarla en el Mac/aparato) · COMPLETADA (verificada: qué se ejecutó y resultado).
@@ -42,7 +42,7 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 | ID | Pri | Estado | Tarea (objetivo) | Depende de | Siguiente paso / criterio de aceptación |
 |---|---|---|---|---|---|
-| T-039 | A | PENDIENTE | Adoptar el primer paquete de la plantilla (`proyecto.conf`, `ver.sh`, scripts y reglas nuevas) | Repaso de la auditoría | Ver ficha; `comprobar.py` y `estado.sh` como antes, más los avisos nuevos |
+| T-039 | A | EN PROGRESO | Adoptar el primer paquete de la plantilla (`proyecto.conf`, `ver.sh`, scripts y reglas nuevas) | Repaso de la auditoría | Hechos los pasos 1–3 (plantilla `f476473` aplicada entera). Falta el 4: `CLAUDE.md` |
 
 ## Fichas
 
@@ -54,6 +54,9 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
   (rutas: las de la plantilla). Commit.
 - 2. Informe (sin `--aplicar`). Antes de aplicar, comparar nuestros retoques de `.claude/scripts/`, skills y agente
   («aparato» → DP y módulos) con la plantilla y decir al usuario si se pierde algo que no sea vocabulario.
+- **Hecho (2026-12-17):** 1 (`0227675`); 2: lo que se perdía era solo vocabulario (`docs/10`: «ni el aparato» donde
+  decía «ni DP 11.36, ni los módulos»); 3: aplicada entera, `settings.json` igual al de la plantilla (permiso de `ver.sh`);
+  `comprobar.py`, `estado.sh`, `ver.sh` y `medir.py` funcionan. `PLUGIN_AU.md` y `tests/check.h` no se usan aquí.
 - 3. Con su visto bueno, `--aplicar`. 4. `CLAUDE.md`: proponer solo lo que falte (no sobrescribir un fichero entero,
   instalar con DP cerrado); material privado y fuera de la carpeta ya están en las reglas 2 y 3.
 
@@ -61,7 +64,8 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 **Lo primero:** lo que queda de `AUDITORIA_2026-12-16.md` (A1 resuelto con T-040 y D-014): medios: GPL y repo
 privado (la auditoría la llama D-014; será D-015, decide el usuario), `docs/16`, «Install in DP…» sin informe si
-falla a medias; bajos: `CLAUDE.md:46`, índice y roadmap hacia la 1.0. Y T-039 (aviso de la plantilla).
+falla a medias; bajos: `CLAUDE.md:46`, índice y roadmap hacia la 1.0. Y T-039 paso 4: proponer al usuario las reglas de `CLAUDE.md`
+que falten de verdad (el informe da 8; varias ya están con otras palabras) y decidir si hace falta `tools/install.sh`.
 
 0. Si llega otro `.midnam` del usuario: copiarlo a `reference/midnam_trabajo/`, leer el manual (`swift tools/pdf_a_texto.swift`;
    si es un escaneo, `swift tools/ocr_pdf.swift`; salida al scratchpad), comparar nombres y Bank Select, decidir con él y aplicar D-010, como en EXP-037/EXP-044; el árbol de D-010 ya se hace en la

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Medición del consumo sin dependencias ni telemetría (docs/10_TRABAJO_CON_CLAUDE.md §6).
+"""Medición del consumo sin dependencias ni telemetría (docs/10_TRABAJO_CON_CLAUDE.md §6, o TRABAJO_CON_CLAUDE).
 
   medir.py contexto                  Tamaño de lo que entra fijo al empezar (ESTIMACIÓN: caracteres / 4).
   medir.py sesion --ultima           Métricas OBSERVADAS de la última sesión de este proyecto en esta máquina.
@@ -12,6 +12,16 @@ import glob, json, os, re, subprocess, sys
 from collections import Counter
 
 RAIZ = os.environ.get("CLAUDE_PROJECT_DIR") or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+def conf(clave, defecto):
+    ruta = os.path.join(RAIZ, ".claude", "proyecto.conf")
+    if os.path.exists(ruta):
+        for linea in open(ruta, encoding="utf-8"):
+            k, igual, v = linea.strip().partition("=")
+            if igual and k == clave and v:
+                defecto = v
+    return defecto
 
 
 def contexto():
@@ -27,7 +37,7 @@ def contexto():
     if os.path.exists(estado):
         salida = subprocess.run([estado], capture_output=True, text=True, cwd=RAIZ).stdout
         partes.append(("salida de estado.sh (hook)", salida))
-    t = os.path.join(RAIZ, "TAREAS_TEMPORALES_PENDIENTES.md")
+    t = os.path.join(RAIZ, conf("TAREAS", "TAREAS_TEMPORALES_PENDIENTES.md"))
     if os.path.exists(t):
         partes.append(("TAREAS (lo lee /inicio)", open(t, encoding="utf-8").read()))
     total = 0

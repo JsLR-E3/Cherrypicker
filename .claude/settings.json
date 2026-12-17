@@ -18,6 +18,7 @@
       "Bash(.claude/scripts/estado.sh*)",
       "Bash(.claude/scripts/comprobar.py*)",
       "Bash(python3 .claude/scripts/medir.py*)",
+      "Bash(.claude/scripts/ver.sh*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)"

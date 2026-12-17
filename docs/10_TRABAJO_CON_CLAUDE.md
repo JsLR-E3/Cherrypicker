@@ -9,20 +9,23 @@ modelos, comandos y límites cambian con las versiones: si algo no coincide, man
 
 | Qué | Cuándo entra en el contexto | Tamaño previsto |
 |---|---|---|
-| `CLAUDE.md` (reglas y punteros) | Siempre, al empezar | ~60 líneas |
-| Descripciones de las skills `/inicio` y `/cierre` y del agente | Siempre (solo la descripción) | 3 líneas |
+| `CLAUDE.md` (reglas y punteros) | Siempre, al empezar | ~70 líneas, ≤ 7000 caracteres |
+| Descripciones de las skills (`/inicio`, `/cierre`, `/auditoria`) y de los agentes | Siempre (solo la descripción) | 5 líneas |
 | Salida de `.claude/scripts/estado.sh` (hook `SessionStart`) | Al empezar una sesión o tras `/clear` | ~20–30 líneas |
-| `TAREAS_TEMPORALES_PENDIENTES.md` | Lo lee `/inicio` | < 150 líneas |
+| `TAREAS_TEMPORALES_PENDIENTES.md` | Lo lee `/inicio` | < 150 líneas y ≤ 10 000 caracteres |
 | Cuerpo de una skill | Solo al invocarla | ~40 líneas |
 | Resto de `docs/`, `protocol/`, código | Solo lo que pida la tarea (tabla de `00`) | — |
+| Registros (`12`, `13`, `15`, auditorías) | Nunca enteros: `grep -n` y la entrada con `.claude/scripts/ver.sh ID` | — |
 | `reference/`, `captures/` | Nunca enteros; fragmentos o agente `analista-referencia` | — |
 
 El hook es opcional: si se prefiere, se borra de `.claude/settings.json` y `/inicio` ejecuta el script él mismo.
+Los límites los vigila `comprobar.py` (avisos); se cambian en `.claude/proyecto.conf`, junto con las rutas de los
+documentos si el proyecto usa otra numeración.
 
 ## 2. Local (Mac) ↔ nube
 
 **Principio:** GitHub es el único punto de intercambio. Una sesión en la nube clona el repositorio de GitHub: no ve los
-cambios sin commit ni sin push del Mac, ni aplicaciones abiertas, ni Xcode, ni DP 11.36, ni los módulos, ni puertos MIDI. Y su
+cambios sin commit ni sin push del Mac, ni aplicaciones abiertas, ni Xcode, ni el aparato, ni puertos MIDI. Y su
 contenedor se borra: lo que no suba a su rama se pierde.
 
 ### 2.1 Al dejar el Mac (antes de abrir una sesión en la nube)
@@ -33,14 +36,10 @@ contenedor se borra: lo que no suba a su rama se pierde.
 
 ### 2.2 En la nube
 
-Hay dos modos; la sesión dice cuál usa en su resumen de inicio.
-
-| | **Secuencial** (lo normal: el Mac está parado) | **Paralelo** (el Mac sigue trabajando) |
-|---|---|---|
-| Rama | La suya, `claude/…`, desde `main` actualizado | La suya, `claude/remoto-…` |
-| Qué puede cambiar | Código, documentos y TAREAS | Solo ficheros **nuevos** en `docs/remoto/` y el buzón `PARA_LOCAL.md` |
-| Pruebas con Mac/DP/Xcode/MIDI | No se hacen: van a «PENDIENTE DE VALIDACIÓN LOCAL» | Se proponen en el buzón |
-| Al terminar | `/cierre`: commit y `git push -u origin <rama>` | Igual, y mensaje en `PARA_LOCAL.md` |
+Lo normal es el **modo secuencial** (el Mac está parado): la sesión trabaja en su rama `claude/…`, creada desde `main`
+actualizado, y puede cambiar código, documentos y TAREAS. Las pruebas que necesitan lo que solo hay en local
+(`ENTORNO_LOCAL` de `.claude/proyecto.conf`) no se hacen: van a «PENDIENTE DE VALIDACIÓN LOCAL». Al terminar,
+`/cierre`: commit y `git push -u origin <rama>`. Si el Mac sigue trabajando a la vez, modo paralelo (§2.5).
 
 En la nube, siempre: nunca commit en `main`, nunca merge (salvo que el usuario lo pida expresamente), nunca
 `push --force`. Si al
@@ -55,7 +54,7 @@ después:
 ```
 git fetch origin
 git log --oneline main..origin/<rama>            # qué trae
-git diff --stat main...origin/<rama>             # qué ficheros toca (modo paralelo: solo docs/remoto/)
+git diff --stat main...origin/<rama>             # qué ficheros toca (modo paralelo, §2.5: solo docs/remoto/)
 git merge --no-ff origin/<rama>                  # estando en main y con el árbol limpio
 ```
 
@@ -71,9 +70,23 @@ pedir la frase SSH, así que hay que tener la clave cargada en `ssh-agent`).
 - Nada de `git reset --hard`, `git checkout -- .`, `git clean`, `stash` sin anotar ni `push --force`.
 - Conflicto en TAREAS: se resuelve tarea por tarea conservando el estado más reciente de cada una; nunca aceptando un
   lado entero a ciegas. Conflicto en código: se pregunta si los dos lados cambian la misma lógica.
-- Buzones de `docs/remoto/`: cada lado escribe solo en el suyo, así que no chocan.
+- Buzones de `docs/remoto/` (modo paralelo): cada lado escribe solo en el suyo, así que no chocan.
 - Secretos: nunca en el repositorio. Los de la nube se configuran en el entorno de Claude Code, no en ficheros.
 
+### 2.5 Anexo: modo paralelo (el Mac sigue trabajando)
+
+Se usó poco (la FW-1884 lo retiró en su D-008): la carpeta `docs/remoto/` no viene creada; se crea al usarlo.
+
+- La sesión de la nube trabaja en `claude/remoto-…` y **solo crea ficheros nuevos en `docs/remoto/`** (revisiones,
+  diseños, procedimientos, propuestas R-NN), más su buzón. No toca código, TAREAS ni documentos existentes.
+- Dos buzones, cada uno con un solo escritor, para que git no encuentre conflictos:
+  - `docs/remoto/PARA_LOCAL.md` (lo escribe solo la nube), mensajes nuevos arriba:
+    `## Mensaje N · AAAA-MM-DD · base main <commit>`.
+  - `docs/remoto/PARA_REMOTO.md` (lo escribe solo el Mac):
+    `## Respuesta N · AAAA-MM-DD · atiende «Mensaje M» de PARA_LOCAL.md · main en <commit>`, con lo aplicado (IDs y
+    commit), lo descartado (con motivo), las pruebas (EXP) y las decisiones del usuario.
+- `estado.sh` avisa en el Mac si hay un «Mensaje N» sin su respuesta. Al integrar la rama (§2.3), el diff solo debe
+  listar `docs/remoto/`.
 ## 3. Modelo y esfuerzo según la tarea
 
 Se optimiza el **consumo por tarea terminada**, no por mensaje: un modelo barato que necesita tres intentos sale más
@@ -92,6 +105,9 @@ Criterios:
 - **Bajar** cuando el plan está aprobado y lo que queda es ejecución mecánica.
 - Subagentes solo para lecturas voluminosas o investigaciones independientes; no para tareas pequeñas ni para dos
   cosas que tocan los mismos ficheros.
+- **Auditorías y barridos de binarios:** un subagente de solo lectura por componente, en paralelo y en el modelo más
+  económico que sea fiable; a la sesión principal solo llegan los hallazgos (así se hizo en MIDI FX AU). Las auditorías,
+  con `/auditoria` (agente `revisor-componente`).
 - Tareas no relacionadas: sesión nueva (o `/clear` en local) en vez de arrastrar contexto.
 
 ## 4. Herramientas y resultados
@@ -107,7 +123,12 @@ Criterios:
 
 ## 5. No repetir trabajo
 
-- **Antes de investigar:** `grep` del tema en `docs/13`, `docs/12`, `docs/15`, `protocol/` (y `protocol/discarded/`).
+- **Antes de investigar:** `grep -n` del tema en `docs/13`, `docs/12`, `docs/15`, `protocol/` (y `protocol/discarded/`);
+  la entrada que salga, con `.claude/scripts/ver.sh ID`.
+- **Archivar un registro grande:** cuando `comprobar.py` avise de que `docs/13` (o `docs/12`) pasa del límite, en una
+  tarea propia y un commit que solo mueva texto, los EXP antiguos pasan a un fichero con la misma numeración y una
+  letra, p. ej. `docs/13a_REGISTRO_EXP-001-NNN.md`, y el original dice arriba dónde están. `estado.sh`, `comprobar.py`
+  y `ver.sh` ya leen los dos.
 - **Validez:** un resultado vale mientras su entorno (macOS, firmware, commit, dependencias) siga igual. Si cambió, se
   repite la prueba y el EXP antiguo se marca «Sustituido por EXP-NNN»: no se borra (es historia) ni se reutiliza (está
   obsoleto).
