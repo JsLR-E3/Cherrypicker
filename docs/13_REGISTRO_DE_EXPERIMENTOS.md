@@ -949,6 +949,8 @@ valer un resultado.
   «R0», «C0»…«Ca» (como en la pantalla; los manuales solo dicen «Program Bank 0…5»). Nuevo sha256 `6a629e7daf44a7df…`,
   VÁLIDO; las 900 direcciones siguen igual. Reinstalado por Claude con permiso del usuario (`cp -f`, misma sha256).
 - **Estado:** COMPLETADO (la versión con los grupos de la User Guide, sin volver a probar en DP). Instalación sin retirar.
+- **Sustituido (2026-11-23):** el fichero instalado y el de trabajo son ya los de marcas recalculadas (EXP-045). Esta
+  versión (`6a629e7d…`) no llegó a probarse en DP; se guarda como `PCM-81 optimizado.antes-marcas-2026-11-23.midnam`.
 
 ## EXP-038 · 2026-10-24 · PCM-91 optimizado (Preset Menu, User Guide y D-010)
 
@@ -973,6 +975,8 @@ valer un resultado.
   sha256); el `PCM-91.midnam` de MOTU, sin cambios. **Deshacer:** borrar `MOTU/Lexicon/PCM-91 optimizado.midnam`.
 - **Resultado (usuario, 2026-10-24, DP 11.36 con el PCM-91):** funciona bien (A).
 - **Estado:** COMPLETADO. Instalación sin retirar (ver «Deshacer»).
+- **Sustituido (2026-11-23):** el fichero instalado y el de trabajo son ya los de marcas recalculadas (EXP-045); esta
+  versión (`7e13c3e5…`) se guarda como `PCM-91 optimizado.antes-marcas-2026-11-23.midnam`.
 
 ## EXP-039 · 2026-10-24 · Árbol de D-010 gestionado por la app (T-033, P22)
 
@@ -1090,3 +1094,25 @@ valer un resultado.
   `sudo rm "/Library/Audio/MIDI Devices/MOTU/Viscount/EFX 100 optimizado.midnam"`.
 - **Resultado (usuario, 2026-10-25, DP 11.36 con el EFX 100):** funciona bien (A).
 - **Estado:** COMPLETADO. Instalación sin retirar (ver «Deshacer»).
+
+## EXP-045 · 2026-12-17 · PCM-81 y PCM-91 optimizados con las marcas recalculadas (T-040)
+
+- **Entorno:** macOS 15.7.9, Mac del proyecto, DP 11.36; árbol de trabajo sobre `32890ac`.
+- **Origen:** el proyecto MIDI FX AU recalculó el 2026-11-23 las marcas [F]/[M]/[E]/[T] de los dos ficheros a partir del
+  catálogo de fábrica de cada aparato (su D-058; lista de cambios en `../MIDI FX AU/protocol/hypotheses/PCM_MARCAS_CALCULADAS.md`)
+  y los instaló en `MOTU/Lexicon/`. Criterio: [F] toma de pie del panel (FOOTSWITCH o FOOT CONTROLLER), [M] MIDI (también
+  CC 4 y sustain), [E] sigue el nivel de la entrada, [T] algo en tempo.
+- **Hecho (con permiso del usuario para leer `../MIDI FX AU`):** los de `reference/midnam_trabajo/` pasan a
+  `PCM-8x/9x optimizado.antes-marcas-2026-11-23.midnam` y se copian (`cp -p`) los nuevos desde
+  `../MIDI FX AU/reference/PCM81/` y `…/PCM91/MIDNAM/`.
+- **Comprobado (comandos reales):** `shasum -a 256`: trabajo nuevo = MIDI FX AU = instalado en DP (PCM-81 `6b6a8c57…`,
+  PCM-91 `f1e40a99…`); los «antes» son los de EXP-037/038 (`6a629e7d…`, `7e13c3e5…`). `tools/validar_midnam.sh` sobre los
+  dos: VÁLIDO, exit 0. `diff` quitando el atributo `Name`: idénticos, así que direcciones (Number, Bank Select, Program
+  Change) y estructura no cambian. Líneas `<Patch>` distintas: 152 de 1200 en el 81 y 68 de 1250 en el 91 (76 y 34
+  nombres, cada uno en la lista del banco y en la de su categoría), como dice el aviso.
+- **Instalación:** ninguna nueva (los de DP ya eran estos desde el 2026-11-23). Reinstalar desde la app ya no pisa nada
+  distinto. **Deshacer** (volver a las marcas anteriores): copiar los `.antes-marcas-2026-11-23.midnam` sobre los
+  instalados con el nombre `PCM-8x/9x optimizado.midnam`.
+- **Resultado en DP:** pendiente: el usuario abre DP 11.36 con el PCM-81 y el PCM-91 y comprueba que los bancos cargan y
+  que los nombres con marcas nuevas se ven.
+- **Estado:** EN CURSO (falta la prueba en DP).

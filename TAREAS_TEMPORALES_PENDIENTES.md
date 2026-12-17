@@ -3,7 +3,7 @@
 > Continuidad: **solo el estado vivo.** Reglas en `CLAUDE.md`; procedimientos en `/inicio` y `/cierre`.
 > Al cerrar, lo COMPLETADO sale de aquí a `docs/15_HISTORIAL.md` (una línea por tarea) y ESTADO ACTUAL se reescribe,
 > no se amplía. Objetivo: que este fichero quepa en una lectura (< 150 líneas).
-> Actualizado: 2026-10-25 · local (`main`) · `.midnam` del usuario optimizados y probados en DP (8 aparatos, EXP-030 a EXP-038 y EXP-044; D-010).
+> Actualizado: 2026-12-17 · local (`main`) · T-040: PCM-81/91 con las marcas recalculadas en `midnam_trabajo/` (EXP-045); falta probarlos en DP.
 
 <!-- Estados: PENDIENTE · EN PROGRESO · BLOQUEADA (por qué) · IMPLEMENTADA (sin verificar) ·
      PENDIENTE-LOCAL (hecha; falta probarla en el Mac/aparato) · COMPLETADA (verificada: qué se ejecutó y resultado).
@@ -23,18 +23,8 @@
   las tres); `TC Electronic` ya lo era; `Viscount` es del usuario `E3` (hace falta `sudo`).
 - Original en Snow Leopard para contrastar (EXP-009, EXP-012). Idea futura: `docs/40_IDEA_EDITOR_FX_BCR2000.md`.
 
-- **AVISO de MIDI FX AU (2026-11-23, sin commit aquí; su D-058):** las marcas [F]/[M]/[E]/[T] de `PCM-81
-  optimizado` y `PCM-91 optimizado` se han **recalculado** de lo que hace cada preset en el catálogo de fábrica del
-  aparato (patches, cadena de disparo de AR Env/Latch/Sw y parámetros en tempo): cambian 76 nombres del 81 y 34 del
-  91 (152 y 68 `<Patch>`: cada nombre está en la lista del banco y en la de su categoría). Errores que tenían: [F]
-  por Sw 1–2 internos o aftertouch, o por un Latch sin uso (P0 3.1 RotorCabinet); faltaban [F] de Foot Sw 2 y del
-  pedal. Criterio: [F] una toma de pie del panel (FOOTSWITCH o FOOT CONTROLLER), [M] MIDI (también CC 4 y sustain),
-  [E] sigue el nivel de la entrada, [T] algo en tempo. **Ya instalados** en `/Library/Audio/MIDI Devices/MOTU/Lexicon/`
-  (sha256 `6b6a8c57…` el 81, `f1e40a99…` el 91); los anteriores, iguales a `reference/midnam_trabajo/` de aquí,
-  guardados en MIDI FX AU como `reference/PCM81/PCM-81 optimizado.antes-marcas-2026-11-23.midnam` y
-  `reference/PCM91/MIDNAM/PCM-91 optimizado.antes-marcas-2026-11-23.midnam`. Lista de cambios:
-  `../MIDI FX AU/protocol/hypotheses/PCM_MARCAS_CALCULADAS.md`; herramienta `../MIDI FX AU/tools/pcm_marcas.py`.
-  **Pendiente aquí:** copiar los nuevos a `reference/midnam_trabajo/` y anotarlo en un EXP.
+- **PCM-81/91 con marcas recalculadas** (MIDI FX AU, 2026-11-23, su D-058): ya en `reference/midnam_trabajo/`, iguales a
+  los instalados en DP (EXP-045); las versiones anteriores, como `….antes-marcas-2026-11-23.midnam`.
 
 ## EN PROGRESO
 
@@ -46,12 +36,13 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 | Tarea | Qué probar y cómo | Necesita | Rama/commit |
 |---|---|---|---|
-| — | — | — | — |
+| T-040 | Abrir DP 11.36 con el PCM-81 y el PCM-91: los bancos cargan y se ven los nombres con las marcas nuevas; anotar en EXP-045 | DP 11.36 y los dos aparatos (o solo DP) | este commit |
 
 ## TAREAS
 
 | ID | Pri | Estado | Tarea (objetivo) | Depende de | Siguiente paso / criterio de aceptación |
 |---|---|---|---|---|---|
+| T-040 | A | PENDIENTE-LOCAL | Traer a `midnam_trabajo/` los PCM-81/91 con las marcas recalculadas (la auditoría la llama T-038) | — | Hecho: copia, sha256 = instalado, VÁLIDO, solo cambian nombres (EXP-045). Falta la prueba en DP |
 | T-039 | A | PENDIENTE | Adoptar el primer paquete de la plantilla (`proyecto.conf`, `ver.sh`, scripts y reglas nuevas) | Repaso de la auditoría | Ver ficha; `comprobar.py` y `estado.sh` como antes, más los avisos nuevos |
 
 ## Fichas
@@ -69,8 +60,9 @@ Trabajo hecho (a menudo en la nube) que solo se puede dar por bueno tras probarl
 
 ## SIGUIENTE PASO EXACTO
 
-**Lo primero (antes de la lista):** repasar con el usuario `AUDITORIA_2026-12-16.md` (auditoría de solo lectura del
-2026-12-16) y decidir qué se aplica; altos: commit del AVISO de MIDI FX AU (hecho con este commit) y proponer una tarea nueva (la auditoría la llama T-038): traer los PCM-81/91 con las marcas nuevas a `reference/midnam_trabajo/` (los instalados en DP ya no coinciden; reinstalar desde la app las pisaría); medios: GPL y repo privado (D-014), `docs/16`, EXP-037 frente al historial, «Install in DP…» sin informe si falla a medias. Después, T-039 (aviso de la plantilla).
+**Lo primero:** el usuario prueba en DP los PCM-81/91 (T-040, EXP-045) y se cierra. Después, lo que queda de
+`AUDITORIA_2026-12-16.md`: medios: GPL y repo privado (D-014, decide el usuario), `docs/16`, «Install in DP…» sin informe si
+falla a medias; bajos: `CLAUDE.md:46`, índice y roadmap hacia la 1.0. Y T-039 (aviso de la plantilla).
 
 0. Si llega otro `.midnam` del usuario: copiarlo a `reference/midnam_trabajo/`, leer el manual (`swift tools/pdf_a_texto.swift`;
    si es un escaneo, `swift tools/ocr_pdf.swift`; salida al scratchpad), comparar nombres y Bank Select, decidir con él y aplicar D-010, como en EXP-037/EXP-044; el árbol de D-010 ya se hace en la
